@@ -28,9 +28,9 @@ export default function EndpointTester() {
   }, []);
 
   const payload: SignupPayload = {
-    email: "lin7@gmail.com",
+    email: "lin8@gmail.com",
     phone: "++123456789",
-    username: "lin7",
+    username: "lin8",
     password: "Alohomora!",
   };
 
@@ -64,6 +64,14 @@ export default function EndpointTester() {
     console.log("signup successful :");
     console.log(res.data);
   };
+
+  const handleLogout = async () => {
+    //! PROBLEM SOLVED : using "csrfState" has somedelay in setState .
+    const latestToken = getCSRFToken()!; //!: the absolute latest token
+    refreshCsrfToken(); //! has a delay to refresh it , can cause errors using csrfState immediately
+
+    const res = await http_client.logout(latestToken);
+  };
   return (
     <div className="endpointer-tester-container">
       <button
@@ -71,6 +79,12 @@ export default function EndpointTester() {
         className="m-4 bg-blue-800 px-4 py-2 rounded-full font-bold"
       >
         SignUp
+      </button>
+      <button
+        onClick={handleLogout}
+        className="m-4 bg-red-800 px-4 py-2 rounded-full font-bold"
+      >
+        Logout
       </button>
     </div>
   );
